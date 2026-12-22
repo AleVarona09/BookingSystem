@@ -127,8 +127,11 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_appointments");
 
-                    b.HasIndex("ServiceId")
-                        .HasDatabaseName("ix_appointments_service_id");
+                    b.HasIndex("BusinessId", "EmployeeId")
+                        .HasDatabaseName("ix_appointments_business_id_employee_id");
+
+                    b.HasIndex("BusinessId", "ServiceId")
+                        .HasDatabaseName("ix_appointments_business_id_service_id");
 
                     b.HasIndex("BusinessId", "StartsAt")
                         .HasDatabaseName("ix_appointments_business_id_starts_at");
@@ -247,6 +250,9 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_employees");
 
+                    b.HasAlternateKey("BusinessId", "Id")
+                        .HasName("ak_employees_business_id_id");
+
                     b.HasIndex("BusinessId")
                         .HasDatabaseName("ix_employees_business_id");
 
@@ -275,6 +281,12 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ServiceId")
                         .HasDatabaseName("ix_employee_services_service_id");
+
+                    b.HasIndex("BusinessId", "EmployeeId")
+                        .HasDatabaseName("ix_employee_services_business_id_employee_id");
+
+                    b.HasIndex("BusinessId", "ServiceId")
+                        .HasDatabaseName("ix_employee_services_business_id_service_id");
 
                     b.ToTable("employee_services", (string)null);
                 });
@@ -374,6 +386,9 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_services");
 
+                    b.HasAlternateKey("BusinessId", "Id")
+                        .HasName("ak_services_business_id_id");
+
                     b.HasIndex("BusinessId")
                         .HasDatabaseName("ix_services_business_id");
 
@@ -412,6 +427,9 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("BusinessId")
                         .HasDatabaseName("ix_time_off_business_id");
+
+                    b.HasIndex("BusinessId", "EmployeeId")
+                        .HasDatabaseName("ix_time_off_business_id_employee_id");
 
                     b.HasIndex("EmployeeId", "StartsAt")
                         .HasDatabaseName("ix_time_off_employee_id_starts_at");
@@ -453,6 +471,9 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
                     b.HasIndex("BusinessId")
                         .HasDatabaseName("ix_working_hours_business_id");
 
+                    b.HasIndex("BusinessId", "EmployeeId")
+                        .HasDatabaseName("ix_working_hours_business_id_employee_id");
+
                     b.HasIndex("EmployeeId", "DayOfWeek")
                         .HasDatabaseName("ix_working_hours_employee_id_day_of_week");
 
@@ -470,17 +491,19 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasOne("BookingSystem.Domain.Entities.Employee", "Employee")
                         .WithMany()
-                        .HasForeignKey("EmployeeId")
+                        .HasForeignKey("BusinessId", "EmployeeId")
+                        .HasPrincipalKey("BusinessId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_appointments_employees_employee_id");
+                        .HasConstraintName("fk_appointments_employees_business_id_employee_id");
 
                     b.HasOne("BookingSystem.Domain.Entities.Service", "Service")
                         .WithMany()
-                        .HasForeignKey("ServiceId")
+                        .HasForeignKey("BusinessId", "ServiceId")
+                        .HasPrincipalKey("BusinessId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_appointments_services_service_id");
+                        .HasConstraintName("fk_appointments_services_business_id_service_id");
 
                     b.Navigation("Employee");
 
@@ -508,17 +531,19 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasOne("BookingSystem.Domain.Entities.Employee", "Employee")
                         .WithMany("EmployeeServices")
-                        .HasForeignKey("EmployeeId")
+                        .HasForeignKey("BusinessId", "EmployeeId")
+                        .HasPrincipalKey("BusinessId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_employee_services_employees_employee_id");
+                        .HasConstraintName("fk_employee_services_employees_business_id_employee_id");
 
                     b.HasOne("BookingSystem.Domain.Entities.Service", "Service")
                         .WithMany("EmployeeServices")
-                        .HasForeignKey("ServiceId")
+                        .HasForeignKey("BusinessId", "ServiceId")
+                        .HasPrincipalKey("BusinessId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_employee_services_services_service_id");
+                        .HasConstraintName("fk_employee_services_services_business_id_service_id");
 
                     b.Navigation("Employee");
 
@@ -556,10 +581,11 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasOne("BookingSystem.Domain.Entities.Employee", "Employee")
                         .WithMany("TimeOffs")
-                        .HasForeignKey("EmployeeId")
+                        .HasForeignKey("BusinessId", "EmployeeId")
+                        .HasPrincipalKey("BusinessId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_time_off_employees_employee_id");
+                        .HasConstraintName("fk_time_off_employees_business_id_employee_id");
 
                     b.Navigation("Employee");
                 });
@@ -575,10 +601,11 @@ namespace BookingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasOne("BookingSystem.Domain.Entities.Employee", "Employee")
                         .WithMany("WorkingHours")
-                        .HasForeignKey("EmployeeId")
+                        .HasForeignKey("BusinessId", "EmployeeId")
+                        .HasPrincipalKey("BusinessId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_working_hours_employees_employee_id");
+                        .HasConstraintName("fk_working_hours_employees_business_id_employee_id");
 
                     b.Navigation("Employee");
                 });

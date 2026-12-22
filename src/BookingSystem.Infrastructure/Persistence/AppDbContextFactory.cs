@@ -13,12 +13,16 @@ internal sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbCon
 {
     public AppDbContext CreateDbContext( string[] args )
     {
-        var connectionString =
-            Environment.GetEnvironmentVariable( "BOOKING_MIGRATOR_CONNECTION" )
-            ?? "Host=localhost;Port=5432;Database=bookingsystem;Username=booking_migrator;Password=booking_password";
+        DotNetEnv.Env.TraversePath().Load();
+
+        var port = Environment.GetEnvironmentVariable( "POSTGRES_PORT" ) ?? "5432";
+        var password = Environment.GetEnvironmentVariable( "MIGRATOR_PASSWORD" );
+
+        var connection = Environment.GetEnvironmentVariable( "BOOKING_MIGRATOR_CONNECTION" )
+            ?? $"Host=localhost;Port={port};Database=bookingsystem;Username=booking_migrator;Password={password}";
 
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseNpgsql( connectionString )
+            .UseNpgsql( connection )
             .UseSnakeCaseNamingConvention()
             .Options;
 
