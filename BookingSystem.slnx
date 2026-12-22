@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path=".env.example" />
+    <File Path=".gitattributes" />
+    <File Path="docker-compose.yml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/BookingSystem.Api/BookingSystem.Api.csproj" />
     <Project Path="src/BookingSystem.Application/BookingSystem.Application.csproj" />
